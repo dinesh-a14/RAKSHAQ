@@ -1,0 +1,374 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>RAKSHAQ | Risk Analysis</title>
+
+    <!-- SHARED DASHBOARD CSS -->
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+
+    <!-- RISK ANALYSIS CSS -->
+    <link rel="stylesheet" th:href="@{/css/risk-analysis.css}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script th:src="@{/js/risk-analysis.js}" defer></script>
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- =====================================
+         SHARED SIDEBAR - SAME ON EVERY PAGE
+    ====================================== -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-logo">R</div>
+
+            <div>
+                <h2>RAKSHAQ</h2>
+                <span>CYBER DEFENSE SYSTEM</span>
+            </div>
+
+        </div>
+
+        <div class="sidebar-section">
+
+            <p class="sidebar-heading">MAIN MENU</p>
+
+            <a href="/" class="nav-item">
+                <span>▦</span>
+                Dashboard
+            </a>
+
+            <a href="/users" class="nav-item">
+                <span>♙</span>
+                User Management
+            </a>
+
+            <a href="/risk-analysis" class="nav-item active">
+                <span>◈</span>
+                Risk Analysis
+            </a>
+
+            <a href="/investigations" class="nav-item">
+                <span>◎</span>
+                Investigation
+            </a>
+
+            <a href="/ip-management" class="nav-item">
+                <span>⌘</span>
+                IP Management
+            </a>
+
+            <a href="/activity-monitoring" class="nav-item">
+                <span>◷</span>
+                Activity Monitoring
+            </a>
+
+            <a href="/reports-analytics" class="nav-item">
+                <span>▤</span>
+                Reports & Analytics
+            </a>
+
+        </div>
+
+        <div class="sidebar-bottom">
+
+            <div class="system-status">
+
+                <span class="status-dot"></span>
+
+                <div>
+                    <strong>System Operational</strong>
+                    <small>All services running</small>
+                </div>
+
+            </div>
+
+            <div class="sidebar-version">
+                RAKSHAQ WEB v1.0.0
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =====================================
+         RISK ANALYSIS MAIN CONTENT
+    ====================================== -->
+
+    <main class="main-content risk-main">
+
+        <!-- TOPBAR -->
+
+        <header class="risk-topbar">
+
+            <div>
+                <h1>Risk Analysis</h1>
+                <p>Security risk intelligence and threat assessment</p>
+            </div>
+
+            <div class="risk-topbar-right">
+
+                <span id="riskConnectionStatus"
+                      class="connection-status">
+                    CONNECTING...
+                </span>
+
+                <button id="themeToggle"
+                        class="theme-toggle"
+                        type="button">
+                    ☀️ / 🌙
+                </button>
+
+                <button id="riskRefreshButton"
+                        class="risk-refresh-button"
+                        type="button">
+                    ↻ Refresh
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- =====================================
+             RISK OVERVIEW
+        ====================================== -->
+
+        <section class="risk-overview">
+
+            <div class="risk-stat-card">
+
+                <span class="risk-stat-label">
+                    TOTAL ALERTS
+                </span>
+
+                <h2 id="riskTotalAlerts">--</h2>
+
+                <span class="risk-stat-description">
+                    Recorded security alerts
+                </span>
+
+            </div>
+
+
+            <div class="risk-stat-card">
+
+                <span class="risk-stat-label">
+                    TOTAL RISK POINTS
+                </span>
+
+                <h2 id="riskTotalPoints">--</h2>
+
+                <span class="risk-stat-description">
+                    Accumulated alert risk
+                </span>
+
+            </div>
+
+
+            <div class="risk-stat-card">
+
+                <span class="risk-stat-label">
+                    AVERAGE RISK POINTS
+                </span>
+
+                <h2 id="riskAveragePoints">--</h2>
+
+                <span class="risk-stat-description">
+                    Average per alert
+                </span>
+
+            </div>
+
+
+            <div class="risk-stat-card">
+
+                <span class="risk-stat-label">
+                    MAXIMUM RISK POINTS
+                </span>
+
+                <h2 id="riskMaximumPoints">--</h2>
+
+                <span class="risk-stat-description">
+                    Highest individual alert
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             RISK CHARTS
+        ====================================== -->
+
+        <section class="risk-chart-grid">
+
+            <!-- SEVERITY CHART -->
+
+            <div class="risk-panel">
+
+                <div class="risk-panel-heading">
+
+                    <div>
+                        <h3>Alert Severity Distribution</h3>
+                        <p>Breakdown of recorded alert severity</p>
+                    </div>
+
+                </div>
+
+                <div class="risk-chart-container severity-chart-container">
+                    <canvas id="severityChart"></canvas>
+                </div>
+
+                <div id="severityLegend"
+                     class="severity-legend">
+                </div>
+
+            </div>
+
+
+            <!-- USER RISK CHART -->
+
+            <div class="risk-panel">
+
+                <div class="risk-panel-heading">
+
+                    <div>
+                        <h3>Risk Points by User</h3>
+                        <p>Accumulated risk points for each user</p>
+                    </div>
+
+                </div>
+
+                <div class="risk-chart-container">
+                    <canvas id="userRiskChart"></canvas>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             HIGHEST RISK USERS
+        ====================================== -->
+
+        <section class="risk-panel risk-table-panel">
+
+            <div class="risk-panel-heading">
+
+                <div>
+                    <h3>Highest-Risk Users</h3>
+                    <p>Users ranked by accumulated alert risk points</p>
+                </div>
+
+            </div>
+
+            <div class="risk-table-wrapper">
+
+                <table class="risk-table">
+
+                    <thead>
+                        <tr>
+                            <th>RANK</th>
+                            <th>USERNAME</th>
+                            <th>TOTAL ALERTS</th>
+                            <th>TOTAL RISK POINTS</th>
+                            <th>MAXIMUM ALERT RISK</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="highestRiskUsersBody">
+
+                        <tr>
+                            <td colspan="5" class="risk-loading">
+                                Loading user risk data...
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             RECENT SECURITY ALERTS
+        ====================================== -->
+
+        <section class="risk-panel risk-table-panel">
+
+            <div class="risk-panel-heading">
+
+                <div>
+                    <h3>Recent Security Alerts</h3>
+                    <p>Latest 10 alerts recorded by RAKSHAQ</p>
+                </div>
+
+            </div>
+
+            <div class="risk-table-wrapper">
+
+                <table class="risk-table">
+
+                    <thead>
+                        <tr>
+                            <th>ALERT ID</th>
+                            <th>USER</th>
+                            <th>ALERT TYPE</th>
+                            <th>SEVERITY</th>
+                            <th>RISK POINTS</th>
+                            <th>TIMESTAMP</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="riskRecentAlertsBody">
+
+                        <tr>
+                            <td colspan="6" class="risk-loading">
+                                Loading security alerts...
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer class="risk-footer">
+
+            RAKSHAQ SECURITY OPERATIONS CENTER
+
+            <span>
+                Risk data sourced from the local security database
+            </span>
+
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>

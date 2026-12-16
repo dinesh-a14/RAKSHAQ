@@ -1,0 +1,713 @@
+
+/* ==========================================
+   RAKSHAQ - RISK ANALYSIS
+========================================== */
+
+.risk-page {
+    display: block;
+    width: 100%;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background: #080f1d;
+    color: #e8eef8;
+    font-family: Arial, sans-serif;
+    box-sizing: border-box;
+}
+
+/* ==========================================
+   SIDEBAR - SAME AS DASHBOARD
+========================================== */
+
+.risk-page .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 100;
+
+    display: flex;
+    flex-direction: column;
+
+    width: 280px;
+    min-width: 280px;
+    height: 100vh;
+
+    padding: 28px 18px 20px;
+    box-sizing: border-box;
+
+    background: #0c1728;
+    border-right: 1px solid #22334b;
+
+    overflow-y: auto;
+}
+
+/* BRAND */
+
+.risk-page .brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    padding: 0 10px;
+    margin-bottom: 45px;
+
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.risk-page .brand-logo {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 10px;
+    background: linear-gradient(135deg, #2878ff, #1646a5);
+
+    color: white;
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.risk-page .brand h2 {
+    margin: 0;
+    padding: 0;
+
+    color: #e8eef8;
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    line-height: 1.2;
+
+    white-space: nowrap;
+}
+
+.risk-page .brand span {
+    display: block;
+
+    margin-top: 4px;
+    padding: 0;
+
+    color: #8496b2;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    line-height: 1.4;
+
+    white-space: nowrap;
+}
+
+/* ==========================================
+   SIDEBAR NAVIGATION
+========================================== */
+
+.risk-page .sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.risk-page .sidebar-nav a {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    width: 100%;
+    padding: 13px 14px;
+
+    box-sizing: border-box;
+
+    border-radius: 8px;
+
+    color: #a7b5ca;
+    background: transparent;
+
+    text-decoration: none;
+    font-size: 14px;
+
+    transition: 0.2s;
+}
+
+.risk-page .sidebar-nav a span {
+    display: inline-block;
+
+    width: 20px;
+    min-width: 20px;
+
+    text-align: center;
+    font-size: 17px;
+}
+
+.risk-page .sidebar-nav a:hover {
+    background: #17263c;
+    color: #ffffff;
+}
+
+.risk-page .sidebar-nav a.active {
+    background: rgba(57, 133, 255, 0.16);
+    color: #65a1ff;
+    border-left: 3px solid #3985ff;
+}
+
+/* ==========================================
+   SIDEBAR FOOTER
+========================================== */
+
+.risk-page .sidebar-footer {
+    margin-top: auto;
+    padding: 18px 10px 5px;
+
+    color: #8496b2;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.risk-page .system-indicator {
+    display: inline-block;
+
+    width: 7px;
+    height: 7px;
+
+    margin-right: 7px;
+
+    border-radius: 50%;
+    background: #35d49a;
+    box-shadow: 0 0 9px #35d49a;
+}
+
+/* ==========================================
+   MAIN CONTENT
+========================================== */
+
+.risk-main {
+    margin-left: 280px;
+
+    width: calc(100% - 280px);
+    min-width: 0;
+
+    padding: 28px;
+
+    box-sizing: border-box;
+    overflow-x: hidden;
+}
+
+/* ==========================================
+   TOP BAR
+========================================== */
+
+.risk-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.risk-topbar h1 {
+    margin: 0;
+    font-size: 26px;
+    color: #f0f5ff;
+}
+
+.risk-topbar p {
+    margin: 8px 0 0;
+    color: #91a4c2;
+    font-size: 13px;
+}
+
+.risk-topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.connection-status {
+    color: #f6bd54;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.connection-status.connected {
+    color: #36d6a0;
+}
+
+.connection-status.disconnected {
+    color: #ff6678;
+}
+
+.risk-refresh-button {
+    padding: 10px 16px;
+
+    border: 1px solid #34547e;
+    border-radius: 6px;
+
+    background: #172b49;
+    color: #dceaff;
+
+    cursor: pointer;
+}
+
+.risk-refresh-button:hover {
+    background: #23436d;
+}
+
+/* THEME BUTTON */
+
+.risk-topbar-right .theme-toggle {
+    padding: 10px 13px;
+
+    border: 1px solid #34547e;
+    border-radius: 6px;
+
+    background: #172b49;
+    color: #dceaff;
+
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.risk-topbar-right .theme-toggle:hover {
+    opacity: 0.85;
+}
+
+/* ==========================================
+   RISK OVERVIEW
+========================================== */
+
+.risk-overview {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    width: 100%;
+    gap: 17px;
+    margin-bottom: 22px;
+}
+
+.risk-stat-card {
+    min-width: 0;
+    padding: 21px;
+
+    background: #14223a;
+    border: 1px solid #263955;
+    border-radius: 10px;
+}
+
+.risk-stat-label {
+    color: #91a7c6;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.risk-stat-card h2 {
+    margin: 17px 0 8px;
+    color: #f4f7ff;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.risk-stat-description {
+    color: #8296b3;
+    font-size: 11px;
+}
+
+/* ==========================================
+   CHART GRID
+========================================== */
+
+.risk-chart-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.35fr;
+    gap: 18px;
+    margin-bottom: 20px;
+}
+
+.risk-panel {
+    min-width: 0;
+    padding: 22px;
+    margin-bottom: 20px;
+
+    background: #14223a;
+    border: 1px solid #263955;
+    border-radius: 10px;
+}
+
+.risk-chart-grid .risk-panel {
+    margin-bottom: 0;
+}
+
+.risk-panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.risk-panel-heading h3 {
+    margin: 0;
+    color: #edf3ff;
+    font-size: 15px;
+}
+
+.risk-panel-heading p {
+    margin: 7px 0 0;
+    color: #879bb9;
+    font-size: 11px;
+}
+
+.risk-chart-container {
+    position: relative;
+    height: 270px;
+    width: 100%;
+}
+
+.severity-chart-container {
+    max-width: 320px;
+    margin: auto;
+}
+
+/* ==========================================
+   SEVERITY LEGEND
+========================================== */
+
+.severity-legend {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 15px;
+}
+
+.severity-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #b8c7dc;
+    font-size: 11px;
+}
+
+.severity-marker {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+}
+
+/* ==========================================
+   RISK TABLE
+========================================== */
+
+.risk-table-panel {
+    margin-bottom: 20px;
+}
+
+.risk-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.risk-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.risk-table th {
+    padding: 14px 12px;
+    color: #8fa5c4;
+    background: #192b46;
+    font-size: 10px;
+    letter-spacing: 0.7px;
+    font-weight: 700;
+}
+
+.risk-table td {
+    padding: 15px 12px;
+    border-bottom: 1px solid #263955;
+    color: #d0dced;
+    font-size: 12px;
+}
+
+.risk-table tbody tr:hover {
+    background: #192c49;
+}
+
+/* ==========================================
+   SEVERITY BADGES
+========================================== */
+
+.risk-severity-badge {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.risk-severity-badge.critical {
+    color: #ff7584;
+    background: rgba(255, 59, 85, 0.15);
+}
+
+.risk-severity-badge.high {
+    color: #ff947d;
+    background: rgba(255, 112, 67, 0.15);
+}
+
+.risk-severity-badge.medium {
+    color: #ffd27b;
+    background: rgba(255, 189, 74, 0.15);
+}
+
+.risk-severity-badge.low {
+    color: #5ce0b5;
+    background: rgba(54, 185, 160, 0.15);
+}
+
+/* ==========================================
+   LOADING AND ERROR
+========================================== */
+
+.risk-loading,
+.risk-error {
+    padding: 25px !important;
+    text-align: center;
+    color: #91a4c2 !important;
+}
+
+.risk-error {
+    color: #ff7584 !important;
+}
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+.risk-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 18px 2px;
+    color: #758aa8;
+    font-size: 9px;
+    letter-spacing: 0.8px;
+}
+
+.risk-footer span {
+    letter-spacing: 0;
+}
+
+/* ==========================================
+   LIGHT THEME - SIDEBAR
+========================================== */
+
+body.light-theme .risk-page {
+    background: #f1f5fb;
+    color: #1e293b;
+}
+
+body.light-theme .risk-page .sidebar {
+    background: #ffffff;
+    border-right-color: #dce4ef;
+}
+
+body.light-theme .risk-page .brand h2 {
+    color: #2675df;
+}
+
+body.light-theme .risk-page .brand span {
+    color: #64748b;
+}
+
+body.light-theme .risk-page .sidebar-nav a {
+    color: #475569;
+}
+
+body.light-theme .risk-page .sidebar-nav a:hover {
+    color: #1d4ed8;
+    background: #e8f1ff;
+}
+
+body.light-theme .risk-page .sidebar-nav a.active {
+    color: #1d4ed8;
+    background: #e8f1ff;
+    border-left-color: #3985ff;
+}
+
+body.light-theme .risk-page .sidebar-footer {
+    color: #64748b;
+}
+
+/* ==========================================
+   LIGHT THEME - MAIN CONTENT
+========================================== */
+
+body.light-theme .risk-topbar h1 {
+    color: #17243a;
+}
+
+body.light-theme .risk-topbar p {
+    color: #64748b;
+}
+
+body.light-theme .risk-stat-card,
+body.light-theme .risk-panel {
+    background: #ffffff;
+    border-color: #dce4ef;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+}
+
+body.light-theme .risk-stat-label {
+    color: #64748b;
+}
+
+body.light-theme .risk-stat-card h2 {
+    color: #17243a;
+}
+
+body.light-theme .risk-stat-description {
+    color: #64748b;
+}
+
+body.light-theme .risk-panel-heading h3 {
+    color: #17243a;
+}
+
+body.light-theme .risk-panel-heading p {
+    color: #64748b;
+}
+
+body.light-theme .severity-legend-item {
+    color: #475569;
+}
+
+body.light-theme .risk-table th {
+    background: #edf3fa;
+    color: #475569;
+}
+
+body.light-theme .risk-table td {
+    color: #334155;
+    border-bottom-color: #e2e8f0;
+}
+
+body.light-theme .risk-table tbody tr:hover {
+    background: #f1f6fd;
+}
+
+body.light-theme .risk-loading,
+body.light-theme .risk-error {
+    color: #64748b !important;
+}
+
+body.light-theme .risk-footer {
+    color: #64748b;
+}
+
+body.light-theme .risk-refresh-button {
+    background: #e8f1ff;
+    color: #1d4ed8;
+    border-color: #bfd5f5;
+}
+
+body.light-theme .risk-refresh-button:hover {
+    background: #d7e7ff;
+}
+
+body.light-theme .risk-topbar-right .theme-toggle {
+    background: #ffffff;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 1100px) {
+
+    .risk-overview {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .risk-chart-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* TABLET - SAME AS DASHBOARD */
+
+@media (max-width: 850px) {
+
+    .risk-page .sidebar {
+        width: 220px;
+        min-width: 220px;
+    }
+
+    .risk-main {
+        margin-left: 220px;
+        width: calc(100% - 220px);
+        padding: 22px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .risk-page {
+        display: block;
+    }
+
+    .risk-page .sidebar {
+        position: relative;
+        width: 100%;
+        min-width: 0;
+        height: auto;
+        min-height: auto;
+        padding: 22px 18px;
+    }
+
+    .risk-page .brand {
+        margin-bottom: 25px;
+    }
+
+    .risk-page .sidebar-nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .risk-page .sidebar-footer {
+        margin-top: 25px;
+    }
+
+    .risk-main {
+        margin-left: 0;
+        width: 100%;
+        padding: 18px;
+    }
+
+    .risk-topbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .risk-topbar-right {
+        flex-wrap: wrap;
+    }
+
+    .risk-footer {
+        flex-direction: column;
+    }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 450px) {
+
+    .risk-overview {
+        grid-template-columns: 1fr;
+    }
+}

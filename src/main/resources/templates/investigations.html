@@ -1,0 +1,397 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>RAKSHAQ | Investigation Management</title>
+
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+    <link rel="stylesheet" th:href="@{/css/investigations.css}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script th:src="@{/js/investigations.js}" defer></script>
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-logo">R</div>
+            <div>
+                <h2>RAKSHAQ</h2>
+                <span>CYBER DEFENSE SYSTEM</span>
+            </div>
+        </div>
+
+        <div class="sidebar-section">
+
+            <p class="sidebar-heading">MAIN MENU</p>
+
+            <a href="/" class="nav-item">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="/users" class="nav-item">
+                <span>♙</span> User Management
+            </a>
+
+            <a href="/risk-analysis" class="nav-item">
+                <span>◈</span> Risk Analysis
+            </a>
+
+            <a href="/investigations" class="nav-item active">
+                <span>◎</span> Investigation
+            </a>
+
+            <a href="/ip-management" class="nav-item">
+                <span>⌘</span> IP Management
+            </a>
+
+            <a href="/activity-monitoring" class="nav-item">
+                <span>◷</span> Activity Monitoring
+            </a>
+
+            <a href="/reports-analytics" class="nav-item">
+                <span>▤</span> Reports & Analytics
+            </a>
+
+        </div>
+
+        <div class="sidebar-bottom">
+
+            <div class="system-status">
+                <span class="status-dot"></span>
+                <div>
+                    <strong>System Operational</strong>
+                    <small>All services running</small>
+                </div>
+            </div>
+
+            <div class="sidebar-version">
+                RAKSHAQ WEB v1.0.0
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div>
+                <h1>Investigation Management</h1>
+                <p>Monitor, investigate and manage security incidents</p>
+            </div>
+
+            <div class="topbar-actions">
+
+                <div class="live-indicator">
+                    <span class="status-dot"></span>
+                    SECURITY MONITORING
+                </div>
+
+                <button id="themeToggle"
+                        class="theme-button"
+                        type="button"
+                        title="Toggle theme">
+                    ☼
+                </button>
+
+                <div class="profile">
+                    <div class="profile-avatar">A</div>
+                    <div>
+                        <strong>Administrator</strong>
+                        <small>Security Analyst</small>
+                    </div>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- PAGE INTRO -->
+        <section class="welcome-section">
+
+            <div>
+                <h2>Investigation Overview</h2>
+                <p>Track investigation cases, review severity and monitor case progress.</p>
+            </div>
+
+            <div class="investigation-actions">
+                <span class="investigation-live">
+                    <span class="status-dot"></span>
+                    DATABASE CONNECTED
+                </span>
+
+                <button class="investigation-refresh" id="refreshInvestigations">
+                    ↻ Refresh Data
+                </button>
+            </div>
+
+        </section>
+
+
+        <!-- METRIC CARDS -->
+        <section class="metrics-grid investigation-metrics">
+
+            <div class="metric-card">
+                <div class="metric-top">
+                    <span>Total Investigations</span>
+                    <span class="metric-icon blue">◎</span>
+                </div>
+                <h2 class="metric-value" id="totalInvestigations">--</h2>
+                <p>Recorded investigation cases</p>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-top">
+                    <span>Under Investigation</span>
+                    <span class="metric-icon orange">⌕</span>
+                </div>
+                <h2 class="metric-value" id="investigatingCount">--</h2>
+                <p>Cases currently being reviewed</p>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-top">
+                    <span>Resolved Cases</span>
+                    <span class="metric-icon green">✓</span>
+                </div>
+                <h2 class="metric-value" id="resolvedCount">--</h2>
+                <p>Successfully resolved cases</p>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-top">
+                    <span>High Severity</span>
+                    <span class="metric-icon red">⚠</span>
+                </div>
+                <h2 class="metric-value" id="highSeverityCount">--</h2>
+                <p>High and critical severity cases</p>
+            </div>
+
+        </section>
+
+
+        <!-- ANALYTICS -->
+        <section class="investigation-analytics">
+
+            <!-- INVESTIGATION HEALTH -->
+            <div class="panel investigation-health-panel">
+
+                <div class="panel-header">
+                    <div>
+                        <h3>Investigation Health</h3>
+                        <p>Current case resolution overview</p>
+                    </div>
+
+                    <span class="investigation-tag">LIVE DATA</span>
+                </div>
+
+                <div class="health-content">
+
+                    <div class="health-ring" id="healthRing">
+                        <div class="health-ring-inner">
+                            <h2 id="healthScore">--</h2>
+                            <span>RESOLVED %</span>
+                        </div>
+                    </div>
+
+                    <div class="health-details">
+
+                        <div class="health-detail">
+                            <span class="health-dot investigating-dot"></span>
+                            <span>Investigating</span>
+                            <strong id="healthInvestigating">0</strong>
+                        </div>
+
+                        <div class="health-detail">
+                            <span class="health-dot resolved-dot"></span>
+                            <span>Resolved</span>
+                            <strong id="healthResolved">0</strong>
+                        </div>
+
+                        <div class="health-detail">
+                            <span class="health-dot closed-dot"></span>
+                            <span>Closed</span>
+                            <strong id="healthClosed">0</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="health-footer">
+                    <span>Resolution rate is based on resolved cases only.</span>
+                    <strong id="healthDatabaseStatus">CONNECTING...</strong>
+                </div>
+
+            </div>
+
+
+            <!-- STATUS CHART -->
+            <div class="panel investigation-chart-panel">
+
+                <div class="panel-header">
+                    <div>
+                        <h3>Investigation Status</h3>
+                        <p>Distribution of recorded cases</p>
+                    </div>
+
+                    <span class="chart-period">DATABASE DATA</span>
+                </div>
+
+                <div class="investigation-chart-container">
+                    <canvas id="investigationStatusChart"></canvas>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- INVESTIGATION TIMELINE -->
+        <section class="panel investigation-timeline-panel">
+
+            <div class="panel-header">
+                <div>
+                    <h3>Recent Investigation Activity</h3>
+                    <p>Latest updates from investigation records</p>
+                </div>
+
+                <span class="investigation-tag">RECENT CASES</span>
+            </div>
+
+            <div id="investigationTimeline" class="investigation-timeline">
+
+                <div class="timeline-empty">
+                    Loading investigation activity...
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- INVESTIGATION RECORDS -->
+        <section class="panel investigation-records-panel">
+
+            <div class="panel-header">
+                <div>
+                    <h3>Investigation Records</h3>
+                    <p>Review and track all recorded security cases</p>
+                </div>
+
+                <span class="record-count" id="recordCount">0 RECORDS</span>
+            </div>
+
+
+            <!-- SEARCH AND FILTER -->
+            <div class="investigation-toolbar">
+
+                <input type="text"
+                       id="investigationSearch"
+                       placeholder="Search by user, alert type or description...">
+
+                <select id="severityFilter">
+                    <option value="ALL">All Severities</option>
+                    <option value="CRITICAL">Critical</option>
+                    <option value="HIGH">High</option>
+                    <option value="MEDIUM">Medium</option>
+                    <option value="LOW">Low</option>
+                </select>
+
+                <select id="statusFilter">
+                    <option value="ALL">All Statuses</option>
+                    <option value="INVESTIGATING">Investigating</option>
+                    <option value="RESOLVED">Resolved</option>
+                    <option value="CLOSED">Closed</option>
+                    <option value="PENDING">Pending</option>
+                </select>
+
+            </div>
+
+
+            <!-- TABLE -->
+            <div class="table-wrapper">
+
+                <table class="alerts-table investigation-table">
+
+                    <thead>
+                        <tr>
+                            <th>CASE ID</th>
+                            <th>USER</th>
+                            <th>INCIDENT TYPE</th>
+                            <th>SEVERITY</th>
+                            <th>STATUS</th>
+                            <th>LAST UPDATED</th>
+                            <th>ACTION</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="investigationTableBody">
+
+                        <tr>
+                            <td colspan="7">Loading investigation records...</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <p class="investigation-message" id="investigationMessage"></p>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="dashboard-footer">
+            <span>© 2026 RAKSHAQ Cyber Defense System</span>
+            <span>Investigation Management Module</span>
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- CASE DETAILS MODAL -->
+<div class="modal-overlay" id="caseModal">
+
+    <div class="user-modal case-modal">
+
+        <div class="modal-header">
+
+            <div>
+                <h2>Investigation Details</h2>
+                <p id="caseModalSubtitle">Case information</p>
+            </div>
+
+            <button class="modal-close" id="closeCaseModal">&times;</button>
+
+        </div>
+
+        <div id="caseDetailsContent" class="case-details-content">
+            Select a case to view its details.
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

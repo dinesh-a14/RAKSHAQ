@@ -1,0 +1,465 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>RAKSHAQ | User Management</title>
+
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+
+    <script th:src="@{/js/users.js}" defer></script>
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-logo">R</div>
+
+            <div>
+                <h2>RAKSHAQ</h2>
+                <span>CYBER DEFENSE SYSTEM</span>
+            </div>
+        </div>
+
+        <div class="sidebar-section">
+
+            <p class="sidebar-heading">MAIN MENU</p>
+
+            <a href="/" class="nav-item">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="/users" class="nav-item active">
+                <span>♙</span> User Management
+            </a>
+
+            <a href="/risk-analysis" class="nav-item">
+                <span>◈</span> Risk Analysis
+            </a>
+
+            <a href="/investigations" class="nav-item">
+                <span>◎</span> Investigation
+            </a>
+
+            <a href="/ip-management" class="nav-item">
+                <span>⌘</span> IP Management
+            </a>
+
+            <a href="/activity-monitoring" class="nav-item">
+                <span>◷</span> Activity Monitoring
+            </a>
+
+            <a href="/reports-analytics" class="nav-item">
+                <span>▤</span> Reports & Analytics
+            </a>
+
+        </div>
+
+        <div class="sidebar-bottom">
+
+            <div class="system-status">
+                <span class="status-dot"></span>
+
+                <div>
+                    <strong>System Operational</strong>
+                    <small>All services running</small>
+                </div>
+            </div>
+
+            <div class="sidebar-version">
+                RAKSHAQ WEB v1.0.0
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <h1>User Management</h1>
+                <p>Manage registered users and their security profiles</p>
+            </div>
+
+            <div class="topbar-actions">
+                <button type="button" id="themeToggle" class="theme-toggle">
+                    🌙 Theme
+                </button>
+
+                <div class="live-indicator">
+                    <span class="status-dot"></span>
+                    DATABASE CONNECTED
+                </div>
+
+                <div class="profile">
+                    <div class="profile-avatar">A</div>
+
+                    <div>
+                        <strong>Administrator</strong>
+                        <small>Security Analyst</small>
+                    </div>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- PAGE INTRO -->
+
+        <section class="welcome-section">
+
+            <div>
+                <h2>User Directory</h2>
+
+                <p>
+                    View registered users, assigned roles
+                    and trusted network addresses.
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- USER METRICS -->
+
+        <section class="metrics-grid">
+
+            <div class="metric-card">
+
+                <div class="metric-top">
+                    <span>Total Users</span>
+                    <span class="metric-icon blue">♙</span>
+                </div>
+
+                <h2 class="metric-value" id="totalUsers">0</h2>
+
+                <p>Registered system users</p>
+
+            </div>
+
+
+            <div class="metric-card">
+
+                <div class="metric-top">
+                    <span>Administrators</span>
+                    <span class="metric-icon orange">♛</span>
+                </div>
+
+                <h2 class="metric-value" id="adminUsers">0</h2>
+
+                <p>Users with administrator role</p>
+
+            </div>
+
+
+            <div class="metric-card">
+
+                <div class="metric-top">
+                    <span>Standard Users</span>
+                    <span class="metric-icon green">♙</span>
+                </div>
+
+                <h2 class="metric-value" id="standardUsers">0</h2>
+
+                <p>Regular system accounts</p>
+
+            </div>
+
+
+            <div class="metric-card">
+
+                <div class="metric-top">
+                    <span>Database Status</span>
+                    <span class="metric-icon green">◈</span>
+                </div>
+
+                <h2 class="metric-value" id="databaseStatus">—</h2>
+
+                <p>SQLite connection status</p>
+
+            </div>
+
+        </section>
+
+
+        <!-- USER TABLE -->
+
+        <section class="panel alerts-panel">
+
+            <div class="panel-header">
+
+                <div>
+                    <h3>Registered Users</h3>
+                    <p>Users retrieved directly from the RAKSHAQ database</p>
+                </div>
+
+                <span class="chart-period">USER DIRECTORY</span>
+
+            </div>
+
+
+            <!-- SEARCH -->
+             
+            <div class="user-toolbar">
+
+                <input
+                    type="text"
+                    id="userSearch"
+                    placeholder="Search username, role or IP address..."
+                    autocomplete="off"
+                >
+
+                <div class="user-toolbar-actions">
+
+                    <button
+                        type="button"
+                        id="refreshUsers"
+                        class="refresh-button"
+                    >
+                        <span>↻</span> Refresh
+                    </button>
+
+                    <button
+                        type="button"
+                        id="addUserButton"
+                        class="add-user-button"
+                    >
+                        + Add User
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- TABLE -->
+
+            <div class="table-wrapper">
+
+                <table class="alerts-table">
+
+                    <thead>
+
+                        <tr>
+                        <th>USERNAME</th>
+                        <th>ROLE</th>
+                        <th>NORMAL IP ADDRESS</th>
+                        <th>ACCOUNT STATUS</th>
+                        <th>ACTIONS</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="usersTableBody">
+
+                        <tr>
+                            <td colspan="4">Loading users...</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <!-- ADD USER MODAL -->
+
+            <div class="modal-overlay" id="addUserModal">
+
+                <div class="user-modal">
+
+                    <div class="modal-header">
+
+                        <div>
+                            <h2>Add New User</h2>
+                            <p>Register a new user in the RAKSHAQ system.</p>
+                        </div>
+
+                        <button
+                            type="button"
+                            class="modal-close"
+                            id="closeUserModal"
+                            aria-label="Close"
+                        >
+                            &times;
+                        </button>
+
+                    </div>
+
+                    <form id="addUserForm">
+
+                        <div class="form-group">
+
+                            <label for="newUsername">Username</label>
+
+                            <input
+                                type="text"
+                                id="newUsername"
+                                name="username"
+                                placeholder="Enter username"
+                                minlength="3"
+                                maxlength="30"
+                                pattern="[A-Za-z0-9_.-]+"
+                                required
+                            >
+
+                            <small>3–30 characters. Letters, numbers, dots, underscores and hyphens.</small>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="newRole">User Role</label>
+
+                            <select id="newRole" name="role" required>
+
+                                <option value="USER">USER</option>
+                                <option value="ADMIN">ADMIN</option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="newNormalIp">Normal IP Address</label>
+
+                            <input
+                                type="text"
+                                id="newNormalIp"
+                                name="normalIp"
+                                placeholder="Example: 192.168.1.20"
+                                pattern="^(?:(?:25[0-5]|2[0-4][0-9]|1?[0-9]{1,2})\.){3}(?:25[0-5]|2[0-4][0-9]|1?[0-9]{1,2})$"
+                                required
+                            >
+
+                        </div>
+
+                        <p id="addUserMessage" class="modal-message"></p>
+
+                        <div class="modal-actions">
+
+                            <button
+                                type="button"
+                                id="cancelUserButton"
+                                class="cancel-button"
+                            >
+                                Cancel
+                            </button>
+
+                            <button
+                                type="submit"
+                                id="saveUserButton"
+                                class="save-button"
+                            >
+                                Add User
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+            <!-- EDIT USER MODAL -->
+
+            <div class="modal-overlay" id="editUserModal">
+
+                <div class="user-modal">
+
+                    <div class="modal-header">
+                        <div>
+                            <h2>Edit User</h2>
+                            <p>Update the user's security profile.</p>
+                        </div>
+
+                        <button type="button"
+                                class="modal-close"
+                                id="closeEditModal">&times;</button>
+                    </div>
+
+                    <form id="editUserForm">
+
+                        <div class="form-group">
+                            <label for="editUsername">Username</label>
+                            <input type="text"
+                                id="editUsername"
+                                minlength="3"
+                                maxlength="30"
+                                pattern="[A-Za-z0-9_.-]+"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="editRole">User Role</label>
+                            <select id="editRole" required>
+                                <option value="USER">USER</option>
+                                <option value="ADMIN">ADMIN</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="editNormalIp">Normal IP Address</label>
+                            <input type="text"
+                                id="editNormalIp"
+                                required
+                                pattern="^(?:(?:25[0-5]|2[0-4][0-9]|1?[0-9]{1,2})\.){3}(?:25[0-5]|2[0-4][0-9]|1?[0-9]{1,2})$">
+                        </div>
+
+                        <p id="editUserMessage" class="modal-message"></p>
+
+                        <div class="modal-actions">
+                            <button type="button"
+                                    id="cancelEditButton"
+                                    class="cancel-button">
+                                Cancel
+                            </button>
+
+                            <button type="submit"
+                                    id="updateUserButton"
+                                    class="save-button">
+                                Save Changes
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+
+
+            <div id="userMessage" class="user-message"></div>
+
+        </section>
+
+
+        <footer class="dashboard-footer">
+
+            <span>© 2026 RAKSHAQ Cyber Defense System</span>
+
+            <span>User Management Module</span>
+
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>

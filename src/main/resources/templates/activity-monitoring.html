@@ -1,0 +1,338 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>RAKSHAQ | Activity Monitoring</title>
+
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+    <link rel="stylesheet" th:href="@{/css/activity-monitoring.css}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script th:src="@{/js/activity-monitoring.js}" defer></script>
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-logo">R</div>
+            <div>
+                <h2>RAKSHAQ</h2>
+                <span>CYBER DEFENSE SYSTEM</span>
+            </div>
+        </div>
+
+        <div class="sidebar-section">
+
+            <p class="sidebar-heading">MAIN MENU</p>
+
+            <a href="/" class="nav-item"><span>▦</span> Dashboard</a>
+            <a href="/users" class="nav-item"><span>♙</span> User Management</a>
+            <a href="/risk-analysis" class="nav-item"><span>◈</span> Risk Analysis</a>
+            <a href="/investigations" class="nav-item"><span>◎</span> Investigation</a>
+            <a href="/ip-management" class="nav-item"><span>⌘</span> IP Management</a>
+            <a href="/activity-monitoring" class="nav-item active"><span>◷</span> Activity Monitoring</a>
+            <a href="/reports-analytics" class="nav-item"><span>▤</span> Reports & Analytics</a>
+
+        </div>
+
+        <div class="sidebar-bottom">
+
+            <div class="system-status">
+                <span class="status-dot"></span>
+                <div>
+                    <strong>System Operational</strong>
+                    <small>All services running</small>
+                </div>
+            </div>
+
+            <div class="sidebar-version">RAKSHAQ WEB v1.0.0</div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content activity-main">
+
+        <!-- PAGE HEADER -->
+        <header class="activity-header">
+
+            <div>
+                <p class="page-breadcrumb">SECURITY OPERATIONS / MONITORING</p>
+                <h1>Activity Monitoring</h1>
+                <p class="page-subtitle">
+                    Monitor user actions, access events and suspicious activities.
+                </p>
+            </div>
+
+            <div class="activity-header-actions">
+
+                <div class="connection-indicator">
+                    <span class="connection-dot"></span>
+                    <span id="activityConnectionStatus">Checking connection...</span>
+                </div>
+
+                <button class="refresh-button" id="activityRefreshButton">
+                    ↻ Refresh
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- STATISTICS -->
+        <section class="activity-stats-grid">
+
+            <div class="activity-stat-card">
+                <div class="stat-top">
+                    <span>Total Activities</span>
+                    <span class="stat-icon blue">◷</span>
+                </div>
+                <h2 id="totalActivities">--</h2>
+                <p>Recorded activity events</p>
+            </div>
+
+            <div class="activity-stat-card">
+                <div class="stat-top">
+                    <span>Successful Logins</span>
+                    <span class="stat-icon green">✓</span>
+                </div>
+                <h2 id="successfulLogins">--</h2>
+                <p>Successful authentication events</p>
+            </div>
+
+            <div class="activity-stat-card">
+                <div class="stat-top">
+                    <span>Failed Logins</span>
+                    <span class="stat-icon orange">!</span>
+                </div>
+                <h2 id="failedLogins">--</h2>
+                <p>Failed authentication events</p>
+            </div>
+
+            <div class="activity-stat-card">
+                <div class="stat-top">
+                    <span>Suspicious Activities</span>
+                    <span class="stat-icon red">⚠</span>
+                </div>
+                <h2 id="suspiciousActivities">--</h2>
+                <p>Events requiring attention</p>
+            </div>
+
+        </section>
+
+
+        <!-- ANALYTICS -->
+        <section class="activity-analytics-grid">
+
+            <div class="activity-panel activity-trend-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <h3>Activity Trends</h3>
+                        <p>Daily activity and suspicious event distribution</p>
+                    </div>
+                    <span class="panel-label">LAST 7 DAYS</span>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="activityTrendChart"></canvas>
+                </div>
+
+            </div>
+
+
+            <div class="activity-panel activity-type-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <h3>Activity Distribution</h3>
+                        <p>Events categorized by activity type</p>
+                    </div>
+                </div>
+
+                <div class="chart-container doughnut-container">
+                    <canvas id="activityTypeChart"></canvas>
+                </div>
+
+                <div id="activityTypeLegend" class="activity-type-legend"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ADVANCED SEARCH -->
+        <section class="activity-panel activity-filter-panel">
+
+            <div class="panel-heading">
+                <div>
+                    <h3>Advanced Activity Search</h3>
+                    <p>Search and filter recorded security events</p>
+                </div>
+
+                <span class="panel-label">ADVANCED FILTERS</span>
+            </div>
+
+            <div class="activity-filter-grid">
+
+                <div class="filter-field">
+                    <label for="activitySearchInput">Search Activities</label>
+                    <input
+                        type="text"
+                        id="activitySearchInput"
+                        placeholder="Username, IP address or description..."
+                    >
+                </div>
+
+                <div class="filter-field">
+                    <label for="activityTypeFilter">Activity Type</label>
+                    <select id="activityTypeFilter">
+                        <option value="">All Activity Types</option>
+                    </select>
+                </div>
+
+                <div class="filter-field">
+                    <label for="activitySecurityFilter">Security Classification</label>
+                    <select id="activitySecurityFilter">
+                        <option value="">All Activities</option>
+                        <option value="SUSPICIOUS">Suspicious</option>
+                        <option value="NORMAL">Normal</option>
+                    </select>
+                </div>
+
+                <div class="filter-field">
+                    <label for="activityStartDate">From Date</label>
+                    <input type="date" id="activityStartDate">
+                </div>
+
+                <div class="filter-field">
+                    <label for="activityEndDate">To Date</label>
+                    <input type="date" id="activityEndDate">
+                </div>
+
+            </div>
+
+            <div class="filter-actions">
+
+                <button id="applyActivityFilters" class="apply-filter-button">
+                    Apply Filters
+                </button>
+
+                <button id="clearActivityFilters" class="clear-filter-button">
+                    Clear Filters
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- ACTIVITY LOGS -->
+        <section class="activity-panel activity-logs-panel">
+
+            <div class="panel-heading activity-logs-heading">
+
+                <div>
+                    <h3>Activity Logs</h3>
+                    <p>Detailed records of user activity across RAKSHAQ</p>
+                </div>
+
+                <div class="activity-record-count">
+                    <span id="activityRecordCount">0 records</span>
+                </div>
+
+            </div>
+
+            <div class="activity-table-wrapper">
+
+                <table class="activity-table">
+
+                    <thead>
+                        <tr>
+                            <th>ACTIVITY ID</th>
+                            <th>USERNAME</th>
+                            <th>ACTIVITY TYPE</th>
+                            <th>IP ADDRESS</th>
+                            <th>TIMESTAMP</th>
+                            <th>CLASSIFICATION</th>
+                            <th>ACTION</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="activityTableBody">
+
+                        <tr>
+                            <td colspan="7" class="activity-loading">
+                                Loading activity records...
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <div class="activity-table-footer">
+                <span id="activityLastUpdated">Last updated: --</span>
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="activity-footer">
+            <span>RAKSHAQ SECURITY OPERATIONS</span>
+            <span>ACTIVITY MONITORING MODULE</span>
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- ACTIVITY DETAILS MODAL -->
+<div class="activity-modal-overlay" id="activityDetailsModal">
+
+    <div class="activity-modal">
+
+        <div class="activity-modal-header">
+
+            <div>
+                <p>SECURITY EVENT DETAILS</p>
+                <h2>Activity Information</h2>
+            </div>
+
+            <button id="closeActivityModal" class="modal-close-button">
+                ×
+            </button>
+
+        </div>
+
+        <div class="activity-modal-content" id="activityModalContent">
+        </div>
+
+        <div class="activity-modal-footer">
+            <button id="closeActivityModalFooter">
+                Close
+            </button>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

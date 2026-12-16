@@ -1,0 +1,847 @@
+
+/* =========================================
+   RAKSHAQ - INVESTIGATION MANAGEMENT
+========================================= */
+
+.investigation-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.investigation-live {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--green);
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.investigation-refresh {
+    padding: 10px 15px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--panel);
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.investigation-refresh:hover {
+    border-color: var(--blue);
+    background: var(--panel-hover);
+}
+
+.investigation-tag,
+.record-count {
+    padding: 7px 10px;
+    border-radius: 6px;
+    color: #65a1ff;
+    background: rgba(57, 133, 255, 0.12);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    white-space: nowrap;
+}
+
+/* ANALYTICS LAYOUT */
+
+.investigation-analytics {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr);
+    gap: 18px;
+    margin-top: 22px;
+}
+
+.investigation-health-panel,
+.investigation-chart-panel {
+    min-width: 0;
+    overflow: hidden;
+}
+
+.health-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 20px;
+    padding: 30px 10px;
+}
+
+.health-ring {
+    width: 165px;
+    height: 165px;
+    min-width: 165px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: conic-gradient(
+        var(--green) 0deg,
+        #26364c 0deg 360deg
+    );
+}
+
+.health-ring-inner {
+    width: 132px;
+    height: 132px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    background: var(--panel);
+}
+
+.health-ring-inner h2 {
+    font-size: 36px;
+    color: var(--text);
+}
+
+.health-ring-inner span {
+    margin-top: 5px;
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.health-details {
+    display: flex;
+    flex-direction: column;
+    gap: 19px;
+    min-width: 135px;
+}
+
+.health-detail {
+    display: grid;
+    grid-template-columns: 9px 1fr auto;
+    align-items: center;
+    gap: 9px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.health-detail strong {
+    color: var(--text);
+    font-size: 15px;
+}
+
+.health-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.investigating-dot {
+    background: var(--orange);
+}
+
+.resolved-dot {
+    background: var(--green);
+}
+
+.closed-dot {
+    background: var(--blue);
+}
+
+.health-footer {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 15px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 10px;
+}
+
+#healthDatabaseStatus {
+    color: var(--green);
+    font-weight: 700;
+}
+
+#healthDatabaseStatus.error {
+    color: var(--red);
+}
+
+.investigation-chart-container {
+    width: 100%;
+    height: 245px;
+    position: relative;
+    margin-top: 18px;
+}
+
+/* TIMELINE */
+
+.investigation-timeline-panel {
+    margin-top: 22px;
+}
+
+.investigation-timeline {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 25px;
+    margin-top: 20px;
+}
+
+.timeline-item {
+    position: relative;
+    display: flex;
+    gap: 13px;
+    min-width: 0;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.timeline-marker {
+    width: 10px;
+    height: 10px;
+    min-width: 10px;
+    margin-top: 5px;
+    border-radius: 50%;
+    background: var(--orange);
+    box-shadow: 0 0 10px rgba(255, 173, 66, 0.3);
+}
+
+.timeline-marker.resolved {
+    background: var(--green);
+}
+
+.timeline-marker.closed {
+    background: var(--blue);
+}
+
+.timeline-marker.pending {
+    background: var(--muted);
+}
+
+.timeline-content {
+    min-width: 0;
+    flex: 1;
+}
+
+.timeline-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.timeline-title-row strong {
+    font-size: 12px;
+}
+
+.timeline-content p {
+    margin-top: 9px;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.timeline-content p strong {
+    color: var(--text);
+}
+
+.timeline-content small {
+    display: block;
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.timeline-empty {
+    padding: 25px 0;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* STATUS BADGES */
+
+.investigation-status {
+    display: inline-block;
+    padding: 6px 9px;
+    border-radius: 5px;
+    font-size: 9px;
+    font-weight: 700;
+    white-space: nowrap;
+    background: rgba(255, 173, 66, 0.12);
+    color: var(--orange);
+}
+
+.investigation-status.resolved {
+    background: rgba(32, 201, 151, 0.13);
+    color: var(--green);
+}
+
+.investigation-status.closed {
+    background: rgba(57, 133, 255, 0.13);
+    color: var(--blue);
+}
+
+.investigation-status.pending {
+    background: rgba(132, 150, 178, 0.13);
+    color: var(--muted);
+}
+
+/* RECORDS */
+
+.investigation-records-panel {
+    margin-top: 22px;
+}
+
+.investigation-toolbar {
+    display: grid;
+    grid-template-columns: minmax(200px, 1fr) 175px 175px;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.investigation-toolbar input,
+.investigation-toolbar select {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    outline: none;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 12px;
+}
+
+.investigation-toolbar input:focus,
+.investigation-toolbar select:focus {
+    border-color: var(--blue);
+}
+
+.investigation-toolbar select option {
+    background: var(--panel);
+    color: var(--text);
+}
+
+.investigation-table {
+    min-width: 850px;
+}
+
+.investigation-table td {
+    vertical-align: middle;
+}
+
+.case-view-button {
+    padding: 7px 11px;
+    border: 1px solid rgba(57, 133, 255, 0.4);
+    border-radius: 6px;
+    background: rgba(57, 133, 255, 0.12);
+    color: #65a1ff;
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.case-view-button:hover {
+    background: var(--blue);
+    color: white;
+}
+
+.investigation-message {
+    min-height: 15px;
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* CASE DETAILS MODAL */
+
+.case-modal {
+    max-width: 600px;
+    max-height: 85vh;
+    overflow-y: auto;
+}
+
+.case-details-content {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.case-detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding-bottom: 13px;
+    border-bottom: 1px solid var(--border);
+}
+
+.case-detail-row > span:first-child,
+.case-detail-block > span {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.case-detail-row strong {
+    color: var(--text);
+    font-size: 12px;
+    text-align: right;
+}
+
+.case-detail-block {
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg);
+}
+
+.case-detail-block p {
+    margin-top: 9px;
+    color: var(--text);
+    font-size: 12px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+    .investigation-analytics {
+        grid-template-columns: 1fr;
+    }
+
+    .investigation-toolbar {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .investigation-toolbar input {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 700px) {
+    .health-content {
+        flex-direction: column;
+    }
+
+    .health-details {
+        width: 100%;
+    }
+
+    .investigation-timeline {
+        grid-template-columns: 1fr;
+    }
+
+    .investigation-toolbar {
+        grid-template-columns: 1fr;
+    }
+
+    .investigation-toolbar input {
+        grid-column: auto;
+    }
+
+    .investigation-actions {
+        width: 100%;
+    }
+
+    .investigation-refresh {
+        flex: 1;
+    }
+
+    .health-footer {
+        flex-direction: column;
+    }
+}
+
+/* =========================================
+   ADD IP MODAL
+========================================= */
+
+.ip-add-button,
+.ip-submit-button {
+    background: linear-gradient(135deg, #168cff, #7959ed);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 11px 17px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.ip-add-button:hover,
+.ip-submit-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 18px rgba(66, 184, 255, 0.25);
+}
+
+.ip-modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(0, 0, 0, 0.75);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.ip-modal-overlay.active {
+    display: flex;
+}
+
+.ip-modal {
+    width: 100%;
+    max-width: 480px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+}
+
+.ip-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 25px;
+}
+
+.ip-modal-header h2 {
+    margin: 0 0 7px;
+    color: var(--text);
+}
+
+.ip-modal-header p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.ip-modal-close {
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    font-size: 27px;
+    cursor: pointer;
+}
+
+.ip-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 17px;
+}
+
+.ip-form-group label {
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.ip-form-group input,
+.ip-form-group select,
+.ip-form-group textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font: inherit;
+    outline: none;
+}
+
+.ip-form-group input:focus,
+.ip-form-group select:focus,
+.ip-form-group textarea:focus {
+    border-color: #42B8FF;
+}
+
+.ip-form-message {
+    font-size: 13px;
+    min-height: 18px;
+    color: #FF5268;
+}
+
+.ip-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.ip-cancel-button {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 11px 17px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+body.light-theme .ip-modal {
+    background: #ffffff;
+}
+
+body.light-theme .ip-form-group input,
+body.light-theme .ip-form-group select,
+body.light-theme .ip-form-group textarea {
+    background: #f3f6fb;
+    color: #17243a;
+}
+
+/* =========================================
+   RAKSHAQ - IP MANAGEMENT
+   TYPOGRAPHY AND SHARED DESIGN FIX
+   MATCHED WITH INVESTIGATION MANAGEMENT
+========================================= */
+
+/* MAIN CONTENT */
+
+.ip-main {
+    min-width: 0;
+    width: auto;
+    margin-left: 0;
+    box-sizing: border-box;
+    font-family: inherit;
+    color: var(--text);
+}
+
+/* TOPBAR */
+
+.ip-title-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.ip-topbar h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.ip-topbar p {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.ip-connection-status {
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.ip-theme-toggle,
+.ip-refresh-button {
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* OVERVIEW CARDS */
+
+.ip-stat-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+}
+
+.ip-stat-card h2 {
+    font-size: 32px;
+    font-weight: 700;
+}
+
+.ip-stat-description {
+    font-size: 11px;
+}
+
+/* PANEL HEADINGS */
+
+.ip-panel-heading h3 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.ip-panel-heading p {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.ip-panel-tag {
+    font-size: 9px;
+    font-weight: 700;
+}
+
+/* CHART LEGEND */
+
+.ip-chart-legend {
+    font-size: 11px;
+}
+
+/* SECURITY OVERVIEW */
+
+.ip-security-indicator strong {
+    font-size: 11px;
+}
+
+.ip-security-indicator p {
+    font-size: 10px;
+}
+
+.ip-security-message strong {
+    font-size: 11px;
+}
+
+.ip-security-message p {
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+.ip-security-footer {
+    font-size: 10px;
+}
+
+/* INVENTORY TOOLBAR */
+
+.ip-record-count {
+    font-size: 9px;
+    font-weight: 700;
+}
+
+.ip-search-box input,
+.ip-toolbar select {
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.ip-search-box span {
+    font-size: 21px;
+}
+
+/* TABLE */
+
+.ip-table th {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+}
+
+.ip-table td {
+    font-size: 11px;
+}
+
+.ip-status-badge {
+    font-size: 9px;
+    font-weight: 700;
+}
+
+.ip-loading {
+    font-size: 12px;
+}
+
+.ip-table-footer,
+.ip-footer {
+    font-size: 9px;
+}
+
+/* BUTTONS */
+
+.ip-add-button,
+.ip-cancel-button,
+.ip-submit-button {
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* MODAL */
+
+.ip-modal-header h2 {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.ip-modal-header p {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.ip-form-group label {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.ip-form-group input,
+.ip-form-group select,
+.ip-form-group textarea {
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.ip-form-message {
+    font-size: 11px;
+}
+
+.ip-modal-close {
+    font-family: inherit;
+    font-size: 23px;
+}
+
+/* TABLE HOVER */
+
+.ip-table tbody tr {
+    transition: background 0.2s ease;
+}
+
+.ip-table tbody tr:hover {
+    background: rgba(57, 133, 255, 0.06);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+    .ip-main {
+        padding: 22px;
+    }
+}
+
+@media (max-width: 600px) {
+    .ip-main {
+        width: 100%;
+        padding: 18px;
+    }
+
+    .ip-topbar h1 {
+        font-size: 24px;
+    }
+
+    .ip-modal-header h2 {
+        font-size: 19px;
+    }
+}
+
+/* LIGHT THEME */
+
+body.light-theme .ip-topbar h1,
+body.light-theme .ip-panel-heading h3,
+body.light-theme .ip-stat-card h2 {
+    color: var(--text);
+}
+
+body.light-theme .ip-topbar p,
+body.light-theme .ip-panel-heading p,
+body.light-theme .ip-stat-description {
+    color: var(--muted);
+}
+
+body.light-theme .ip-modal-header h2 {
+    color: var(--text);
+}
+
+body.light-theme .ip-modal-header p,
+body.light-theme .ip-form-group label {
+    color: var(--muted);
+}

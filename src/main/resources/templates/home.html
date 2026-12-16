@@ -1,0 +1,481 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>RAKSHAQ | Security Operations Center</title>
+
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script th:src="@{/js/dashboard.js}" defer></script>
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- =====================================
+         SIDEBAR
+    ====================================== -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-logo">R</div>
+
+            <div>
+                <h2>RAKSHAQ</h2>
+                <span>CYBER DEFENSE SYSTEM</span>
+            </div>
+        </div>
+
+        <div class="sidebar-section">
+
+            <p class="sidebar-heading">MAIN MENU</p>
+
+            <a href="/" class="nav-item active">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="/users" class="nav-item">
+                <span>♙</span> User Management
+            </a>
+
+            <a href="/risk-analysis" class="nav-item">
+                <span>◈</span> Risk Analysis
+            </a>
+
+            <a href="/investigations" class="nav-item">
+                <span>◎</span> Investigation
+            </a>
+
+            <a href="/ip-management" class="nav-item">
+                <span>⌘</span> IP Management
+            </a>
+
+            <a href="/activity-monitoring" class="nav-item">
+                <span>◷</span> Activity Monitoring
+            </a>
+
+            <a href="/reports-analytics" class="nav-item">
+                <span>▤</span> Reports & Analytics
+            </a>
+
+        </div>
+
+        <div class="sidebar-bottom">
+
+            <div class="system-status">
+                <span class="status-dot"></span>
+
+                <div>
+                    <strong>System Operational</strong>
+                    <small>All services running</small>
+                </div>
+            </div>
+
+            <div class="sidebar-version">
+                RAKSHAQ WEB v1.0.0
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =====================================
+         MAIN CONTENT
+    ====================================== -->
+
+    <main class="main-content">
+
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div>
+                <h1>Security Dashboard</h1>
+                <p>Real-time security monitoring and threat intelligence</p>
+            </div>
+
+            <div class="topbar-actions">
+
+                <div class="live-indicator">
+                    <span class="status-dot"></span>
+                    LIVE MONITORING
+                </div>
+
+                <button
+                    id="themeToggle"
+                    class="theme-button"
+                    type="button"
+                    title="Toggle theme">
+                    ☼
+                </button>
+
+                <div class="profile">
+
+                    <div class="profile-avatar">A</div>
+
+                    <div>
+                        <strong>Administrator</strong>
+                        <small>Security Analyst</small>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- WELCOME SECTION -->
+
+        <section class="welcome-section">
+
+            <div>
+                <h2>Security Overview</h2>
+                <p>Monitor your infrastructure and identify potential threats.</p>
+            </div>
+
+            <div class="date-display" id="currentDate">
+                Loading date...
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             METRIC CARDS
+        ====================================== -->
+
+        <section class="metrics-grid">
+
+            <!-- TOTAL USERS -->
+
+            <div class="metric-card">
+
+                <div class="metric-top">
+                    <span>Total Users</span>
+                    <span class="metric-icon blue">♙</span>
+                </div>
+
+                <h2 class="metric-value" id="totalUsers">0</h2>
+
+                <p>Registered system users</p>
+
+            </div>
+
+
+            <!-- TOTAL ALERTS -->
+
+            <div class="metric-card">
+
+                <div class="metric-top">
+                    <span>Total Security Alerts</span>
+                    <span class="metric-icon red">⚠</span>
+                </div>
+
+                <h2 class="metric-value" id="activeThreats">0</h2>
+
+                <p>Recorded security alerts</p>
+
+            </div>
+
+
+            <!-- SUSPICIOUS ACTIVITIES -->
+
+            <div class="metric-card">
+
+                <div class="metric-top">
+                    <span>Suspicious Activities</span>
+                    <span class="metric-icon orange">⌁</span>
+                </div>
+
+                <h2 class="metric-value" id="suspiciousActivities">0</h2>
+
+                <p>Login failures and restricted access</p>
+
+            </div>
+
+
+            <!-- BLOCKED IPS -->
+
+            <div class="metric-card">
+
+                <div class="metric-top">
+                    <span>Blocked IPs</span>
+                    <span class="metric-icon green">◈</span>
+                </div>
+
+                <h2 class="metric-value" id="blockedIps">0</h2>
+
+                <p>Blocked malicious addresses</p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             ANALYTICS GRID
+        ====================================== -->
+
+        <section class="analytics-grid">
+
+
+        <!-- SECURITY RISK OVERVIEW -->
+
+        <div class="panel risk-panel">
+
+            <div class="panel-header">
+
+                <div>
+                    <h3>Security Risk Overview</h3>
+                    <p>Accumulated risk from detected security alerts</p>
+                </div>
+
+                <span class="risk-status">MONITORING</span>
+
+            </div>
+
+
+            <!-- MAIN RISK INFORMATION -->
+
+            <div class="risk-content">
+
+                <div class="risk-total">
+
+                    <span class="risk-total-label">
+                        TOTAL RISK POINTS
+                    </span>
+
+                    <h2 id="riskScore">0</h2>
+
+                    <span class="risk-total-caption">
+                        Accumulated across all recorded alerts
+                    </span>
+
+                </div>
+
+
+                <div class="risk-description">
+
+                    <h4>Total Accumulated Risk</h4>
+
+                    <p>
+                        Combined risk points from all recorded
+                        security alerts in the RAKSHAQ database.
+                    </p>
+
+                    <div class="risk-extra-stats">
+
+                        <div>
+                            <strong id="totalAlertsRisk">0</strong>
+                            <span>Total Alerts</span>
+                        </div>
+
+                        <div>
+                            <strong id="averageRiskPoints">0.00</strong>
+                            <span>Average Points / Alert</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- SEVERITY BREAKDOWN - FULL WIDTH -->
+
+            <div class="severity-breakdown">
+
+                <div class="severity-breakdown-header">
+
+                    <h4>Alert Severity Breakdown</h4>
+
+                    <span>DATABASE ANALYSIS</span>
+
+                </div>
+
+
+                <div class="severity-cards">
+
+                    <!-- HIGH -->
+
+                    <div class="severity-card high-card">
+
+                        <div class="severity-card-top">
+                            <span class="severity-dot high-dot"></span>
+                            <span>HIGH</span>
+                        </div>
+
+                        <strong id="highAlerts">0</strong>
+
+                        <small>
+                            <span id="highRiskPoints">0</span> risk points
+                        </small>
+
+                    </div>
+
+
+                    <!-- MEDIUM -->
+
+                    <div class="severity-card medium-card">
+
+                        <div class="severity-card-top">
+                            <span class="severity-dot medium-dot"></span>
+                            <span>MEDIUM</span>
+                        </div>
+
+                        <strong id="mediumAlerts">0</strong>
+
+                        <small>
+                            <span id="mediumRiskPoints">0</span> risk points
+                        </small>
+
+                    </div>
+
+
+                    <!-- CRITICAL -->
+
+                    <div class="severity-card critical-card">
+
+                        <div class="severity-card-top">
+                            <span class="severity-dot critical-dot"></span>
+                            <span>CRITICAL</span>
+                        </div>
+
+                        <strong id="criticalAlerts">0</strong>
+
+                        <small>
+                            <span id="criticalRiskPoints">0</span> risk points
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- DATABASE FOOTER -->
+
+            <div class="risk-footer">
+
+                <span>Risk data sourced from SQLite database</span>
+
+                <span class="database-indicator">
+                    ● DATABASE CONNECTED
+                </span>
+
+            </div>
+
+        </div>
+
+
+
+
+            <!-- THREAT ACTIVITY CHART -->
+
+            <div class="panel chart-panel">
+
+                <div class="panel-header">
+
+                    <div>
+                        <h3>Threat Activity</h3>
+                        <p>Security event overview</p>
+                    </div>
+
+                    <span class="chart-period">DATABASE DATA</span>
+
+                </div>
+
+                <div class="chart-container">
+
+                    <canvas id="threatChart"></canvas>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             RECENT SECURITY ALERTS
+        ====================================== -->
+
+        <section class="panel alerts-panel">
+
+            <div class="panel-header">
+
+                <div>
+                    <h3>Recent Security Alerts</h3>
+                    <p>Latest detected security events</p>
+                </div>
+
+                <a href="#" class="view-all">View All →</a>
+
+            </div>
+
+
+            <div class="table-wrapper">
+
+                <table class="alerts-table">
+
+                    <thead>
+
+                        <tr>
+                            <th>ALERT TYPE</th>
+                            <th>USER / SOURCE</th>
+                            <th>SEVERITY</th>
+                            <th>DESCRIPTION</th>
+                            <th>STATUS</th>
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="alertsTableBody">
+
+                        <tr>
+                            <td colspan="5">
+                                Loading security alerts...
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             FOOTER
+        ====================================== -->
+
+        <footer class="dashboard-footer">
+
+            <span>© 2026 RAKSHAQ Cyber Defense System</span>
+
+            <span>Built for intelligent security monitoring</span>
+
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>
+

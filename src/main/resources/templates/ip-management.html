@@ -1,0 +1,721 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>RAKSHAQ | IP Management</title>
+
+    <!-- SHARED DASHBOARD CSS -->
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+
+    <!-- IP MANAGEMENT CSS -->
+    <link rel="stylesheet" th:href="@{/css/ip-management.css}">
+
+    <!-- CHART.JS -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- IP MANAGEMENT JAVASCRIPT -->
+    <script th:src="@{/js/ip-management.js}" defer></script>
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- =========================================
+         SHARED SIDEBAR - SAME ON EVERY PAGE
+    ========================================== -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-logo">R</div>
+
+            <div>
+                <h2>RAKSHAQ</h2>
+                <span>CYBER DEFENSE SYSTEM</span>
+            </div>
+
+        </div>
+
+        <div class="sidebar-section">
+
+            <p class="sidebar-heading">MAIN MENU</p>
+
+            <a href="/" class="nav-item">
+                <span>▦</span>
+                Dashboard
+            </a>
+
+            <a href="/users" class="nav-item">
+                <span>♙</span>
+                User Management
+            </a>
+
+            <a href="/risk-analysis" class="nav-item">
+                <span>◈</span>
+                Risk Analysis
+            </a>
+
+            <a href="/investigations" class="nav-item">
+                <span>◎</span>
+                Investigation
+            </a>
+
+            <a href="/ip-management" class="nav-item active">
+                <span>⌘</span>
+                IP Management
+            </a>
+
+            <a href="/activity-monitoring" class="nav-item">
+                <span>◷</span>
+                Activity Monitoring
+            </a>
+
+            <a href="/reports-analytics" class="nav-item">
+                <span>▤</span>
+                Reports & Analytics
+            </a>
+
+        </div>
+
+        <div class="sidebar-bottom">
+
+            <div class="system-status">
+
+                <span class="status-dot"></span>
+
+                <div>
+                    <strong>System Operational</strong>
+                    <small>All services running</small>
+                </div>
+
+            </div>
+
+            <div class="sidebar-version">
+                RAKSHAQ WEB v1.0.0
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =========================================
+         IP MANAGEMENT MAIN CONTENT
+    ========================================== -->
+
+    <main class="main-content ip-main">
+
+
+        <!-- =====================================
+             TOPBAR
+        ====================================== -->
+
+        <header class="ip-topbar">
+
+            <div>
+
+                <div class="ip-title-label">
+                    NETWORK SECURITY CENTER
+                </div>
+
+                <h1>IP Management</h1>
+
+                <p>
+                    Monitor, manage and secure network IP addresses
+                </p>
+
+            </div>
+
+            <div class="ip-topbar-actions">
+
+                <span id="ipConnectionStatus"
+                      class="ip-connection-status">
+                    CONNECTING...
+                </span>
+
+                <button type="button"
+                        id="themeToggle"
+                        class="ip-theme-toggle">
+                    ☀️ / 🌙
+                </button>
+
+                <button type="button"
+                        id="ipRefreshButton"
+                        class="ip-refresh-button">
+                    ↻ Refresh
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- =====================================
+             IP OVERVIEW CARDS
+        ====================================== -->
+
+        <section class="ip-overview">
+
+
+            <!-- TOTAL IP ADDRESSES -->
+
+            <div class="ip-stat-card total-card">
+
+                <div class="ip-stat-top">
+
+                    <span class="ip-stat-label">
+                        TOTAL IP ADDRESSES
+                    </span>
+
+                    <span class="ip-stat-icon blue-icon">
+                        ◎
+                    </span>
+
+                </div>
+
+                <h2 id="totalIpCount">--</h2>
+
+                <span class="ip-stat-description">
+                    Registered IP addresses
+                </span>
+
+                <div class="ip-stat-accent blue-accent"></div>
+
+            </div>
+
+
+            <!-- TRUSTED IPs -->
+
+            <div class="ip-stat-card trusted-card">
+
+                <div class="ip-stat-top">
+
+                    <span class="ip-stat-label">
+                        TRUSTED IPs
+                    </span>
+
+                    <span class="ip-stat-icon green-icon">
+                        ✓
+                    </span>
+
+                </div>
+
+                <h2 id="trustedIpCount">--</h2>
+
+                <span class="ip-stat-description">
+                    Approved network addresses
+                </span>
+
+                <div class="ip-stat-accent green-accent"></div>
+
+            </div>
+
+
+            <!-- BLOCKED IPs -->
+
+            <div class="ip-stat-card blocked-card">
+
+                <div class="ip-stat-top">
+
+                    <span class="ip-stat-label">
+                        BLOCKED IPs
+                    </span>
+
+                    <span class="ip-stat-icon red-icon">
+                        ⊘
+                    </span>
+
+                </div>
+
+                <h2 id="blockedIpCount">--</h2>
+
+                <span class="ip-stat-description">
+                    Restricted network addresses
+                </span>
+
+                <div class="ip-stat-accent red-accent"></div>
+
+            </div>
+
+
+            <!-- SUSPICIOUS IPs -->
+
+            <div class="ip-stat-card suspicious-card">
+
+                <div class="ip-stat-top">
+
+                    <span class="ip-stat-label">
+                        SUSPICIOUS IPs
+                    </span>
+
+                    <span class="ip-stat-icon purple-icon">
+                        ⚠
+                    </span>
+
+                </div>
+
+                <h2 id="suspiciousIpCount">--</h2>
+
+                <span class="ip-stat-description">
+                    Addresses requiring attention
+                </span>
+
+                <div class="ip-stat-accent purple-accent"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             IP ANALYTICS SECTION
+        ====================================== -->
+
+        <section class="ip-analytics-grid">
+
+
+            <!-- IP DISTRIBUTION CHART -->
+
+            <div class="ip-panel ip-distribution-panel">
+
+                <div class="ip-panel-heading">
+
+                    <div>
+                        <h3>IP Security Distribution</h3>
+
+                        <p>
+                            Current registered IP status breakdown
+                        </p>
+                    </div>
+
+                    <span class="ip-panel-tag">
+                        LIVE DATA
+                    </span>
+
+                </div>
+
+                <div class="ip-chart-container">
+
+                    <canvas id="ipDistributionChart"></canvas>
+
+                </div>
+
+                <div id="ipDistributionLegend"
+                     class="ip-chart-legend">
+                </div>
+
+            </div>
+
+
+            <!-- NETWORK SECURITY OVERVIEW -->
+
+            <div class="ip-panel ip-security-panel">
+
+                <div class="ip-panel-heading">
+
+                    <div>
+                        <h3>Network Security Overview</h3>
+
+                        <p>
+                            Current IP protection status
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="ip-security-content">
+
+
+                    <!-- MONITORING STATUS -->
+
+                    <div class="ip-security-indicator">
+
+                        <div class="security-indicator-icon">
+                            <span>⌁</span>
+                        </div>
+
+                        <div>
+
+                            <strong>IP MONITORING</strong>
+
+                            <p>
+                                Registered addresses are tracked
+                            </p>
+
+                        </div>
+
+                        <span class="security-live-dot"></span>
+
+                    </div>
+
+
+                    <!-- SECURITY MESSAGE -->
+
+                    <div class="ip-security-message">
+
+                        <span class="security-message-icon">
+                            ◆
+                        </span>
+
+                        <div>
+
+                            <strong>
+                                Database-backed monitoring
+                            </strong>
+
+                            <p>
+                                Security information is loaded from
+                                the RAKSHAQ IP database.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- PROTECTION STATUS -->
+
+                    <div class="ip-security-footer">
+
+                        <span>
+                            PROTECTION STATUS
+                        </span>
+
+                        <strong id="ipProtectionStatus">
+                            CHECKING...
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             IP ADDRESS INVENTORY
+        ====================================== -->
+
+        <section class="ip-panel ip-inventory-panel">
+
+
+            <!-- INVENTORY HEADER -->
+
+            <div class="ip-panel-heading ip-inventory-heading">
+
+                <div>
+
+                    <h3>IP Address Inventory</h3>
+
+                    <p>
+                        Manage registered network addresses
+                    </p>
+
+                </div>
+
+                <span id="ipRecordCount"
+                      class="ip-record-count">
+                    0 RECORDS
+                </span>
+
+            </div>
+
+
+            <!-- SEARCH AND FILTER TOOLBAR -->
+
+            <div class="ip-toolbar">
+
+
+                <!-- SEARCH -->
+
+                <div class="ip-search-box">
+
+                    <span>⌕</span>
+
+                    <input
+                        type="text"
+                        id="ipSearchInput"
+                        placeholder="Search IP address, username or description..."
+                    >
+
+                </div>
+
+
+                <!-- STATUS FILTER -->
+
+                <select id="ipStatusFilter">
+
+                    <option value="ALL">
+                        All Status
+                    </option>
+
+                    <option value="TRUSTED">
+                        Trusted
+                    </option>
+
+                    <option value="BLOCKED">
+                        Blocked
+                    </option>
+
+                    <option value="SUSPICIOUS">
+                        Suspicious
+                    </option>
+
+                </select>
+
+
+                <!-- ADD IP BUTTON -->
+
+                <button
+                    type="button"
+                    id="addIpButton"
+                    class="ip-add-button">
+
+                    + Add IP Address
+
+                </button>
+
+            </div>
+
+
+            <!-- IP ADDRESS TABLE -->
+
+            <div class="ip-table-wrapper">
+
+                <table class="ip-table">
+
+                    <thead>
+
+                        <tr>
+                            <th>IP ADDRESS</th>
+                            <th>ASSOCIATED USER</th>
+                            <th>STATUS</th>
+                            <th>DESCRIPTION</th>
+                            <th>ACTIONS</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="ipTableBody">
+
+                        <tr>
+
+                            <td colspan="5" class="ip-loading">
+                                Loading IP address records...
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- TABLE FOOTER -->
+
+            <div class="ip-table-footer">
+
+                <span>
+                    RAKSHAQ NETWORK SECURITY DATABASE
+                </span>
+
+                <span id="ipLastUpdated">
+                    LAST UPDATED: --
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             PAGE FOOTER
+        ====================================== -->
+
+        <footer class="ip-footer">
+
+            <span>
+                RAKSHAQ SECURITY OPERATIONS CENTER
+            </span>
+
+            <span>
+                IP MANAGEMENT MODULE
+            </span>
+
+        </footer>
+
+
+    </main>
+
+</div>
+
+
+<!-- =========================================
+     ADD IP ADDRESS MODAL
+     OUTSIDE DASHBOARD CONTAINER
+========================================== -->
+
+<div class="ip-modal-overlay" id="addIpModal">
+
+    <div class="ip-modal">
+
+
+        <!-- MODAL HEADER -->
+
+        <div class="ip-modal-header">
+
+            <div>
+
+                <h2>Register IP Address</h2>
+
+                <p>
+                    Add a new IP address to the security inventory.
+                </p>
+
+            </div>
+
+            <button
+                type="button"
+                id="closeAddIpModal"
+                class="ip-modal-close">
+
+                &times;
+
+            </button>
+
+        </div>
+
+
+        <!-- ADD IP FORM -->
+
+        <form id="addIpForm">
+
+
+            <!-- IP ADDRESS -->
+
+            <div class="ip-form-group">
+
+                <label for="newIpAddress">
+                    IP Address
+                </label>
+
+                <input
+                    type="text"
+                    id="newIpAddress"
+                    placeholder="192.168.1.10"
+                    required
+                >
+
+            </div>
+
+
+            <!-- USERNAME -->
+
+            <div class="ip-form-group">
+
+                <label for="newIpUsername">
+                    Username
+                </label>
+
+                <input
+                    type="text"
+                    id="newIpUsername"
+                    placeholder="Enter username"
+                    required
+                >
+
+            </div>
+
+
+            <!-- IP STATUS -->
+
+            <div class="ip-form-group">
+
+                <label for="newIpStatus">
+                    IP Status
+                </label>
+
+                <select id="newIpStatus" required>
+
+                    <option value="TRUSTED">
+                        Trusted
+                    </option>
+
+                    <option value="BLOCKED">
+                        Blocked
+                    </option>
+
+                    <option value="SUSPICIOUS">
+                        Suspicious
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- DESCRIPTION -->
+
+            <div class="ip-form-group">
+
+                <label for="newIpDescription">
+                    Description
+                </label>
+
+                <textarea
+                    id="newIpDescription"
+                    placeholder="Enter reason or description"
+                    rows="3"
+                ></textarea>
+
+            </div>
+
+
+            <!-- FORM MESSAGE -->
+
+            <p id="addIpMessage"
+               class="ip-form-message">
+            </p>
+
+
+            <!-- MODAL BUTTONS -->
+
+            <div class="ip-modal-actions">
+
+                <button
+                    type="button"
+                    id="cancelAddIp"
+                    class="ip-cancel-button">
+
+                    Cancel
+
+                </button>
+
+                <button
+                    type="submit"
+                    class="ip-submit-button">
+
+                    Register IP
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

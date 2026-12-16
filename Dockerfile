@@ -6,4 +6,5 @@ RUN mvn clean package -DskipTests
 FROM eclipse-temurin:21-jre
 WORKDIR /app
 COPY --from=build /app/target/*.jar app.jar
+COPY rakshaq.db rakshaq.db
 ENTRYPOINT ["java","-Xmx400m","-jar","app.jar"]

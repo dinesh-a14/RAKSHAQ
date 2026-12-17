@@ -22,10 +22,12 @@
     --ip-red: var(--red);
     --ip-orange: var(--orange);
 
+    /* Keep the page content clear of the 280px dashboard sidebar */
+    width: calc(100% - 280px);
+    margin-left: 280px;
     min-width: 0;
-    width: auto;
-    margin-left: 0;
     box-sizing: border-box;
+    overflow-x: hidden;
 
     color: var(--text);
     font-family: inherit;
@@ -1145,6 +1147,8 @@ body.light-theme .ip-status-badge.unknown {
 
 @media (max-width: 850px) {
     .ip-main {
+        width: 100%;
+        margin-left: 0;
         min-width: 0;
     }
 }

@@ -541,3 +541,47 @@ function exportReport() {
 
     window.location.href = url;
 }
+// =========================================
+// DARK / LIGHT THEME
+// =========================================
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const themeToggle = document.getElementById("themeToggle");
+
+    function updateThemeButton() {
+        if (!themeToggle) return;
+
+        const isLight = document.body.classList.contains("light-theme");
+
+        themeToggle.innerHTML = isLight
+            ? '<span>☾</span><span>Dark Mode</span>'
+            : '<span>☀</span><span>Light Mode</span>';
+    }
+
+    // Apply saved theme
+    const savedTheme = localStorage.getItem("rakshaq-theme");
+
+    document.body.classList.toggle(
+        "light-theme",
+        savedTheme === "light"
+    );
+
+    updateThemeButton();
+
+    // Toggle theme
+    themeToggle?.addEventListener("click", () => {
+
+        document.body.classList.toggle("light-theme");
+
+        const isLight =
+            document.body.classList.contains("light-theme");
+
+        localStorage.setItem(
+            "rakshaq-theme",
+            isLight ? "light" : "dark"
+        );
+
+        updateThemeButton();
+    });
+});

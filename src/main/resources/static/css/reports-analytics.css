@@ -408,3 +408,99 @@
         flex-direction: column;
     }
 }
+/* =========================================
+   REPORTS & ANALYTICS - THEME TOGGLE
+   ========================================= */
+
+.theme-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: var(--panel);
+    color: var(--text);
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.theme-toggle:hover {
+    opacity: 0.85;
+}
+
+/* =========================================
+   LIGHT THEME
+   ========================================= */
+
+body.light-theme .reports-main {
+    color: #172338;
+}
+
+body.light-theme .reports-filter-panel,
+body.light-theme .reports-panel,
+body.light-theme .report-stat-card {
+    background: #ffffff;
+    border-color: #dce4ef;
+}
+
+body.light-theme .reports-header h1,
+body.light-theme .reports-filter-heading h2,
+body.light-theme .reports-panel-heading h2,
+body.light-theme .report-stat-card h2 {
+    color: #172338;
+}
+
+body.light-theme .reports-date-field input {
+    background: #f8fafc;
+    color: #172338;
+    border-color: #cbd5e1;
+    color-scheme: light;
+}
+
+body.light-theme .reports-table th {
+    background: #edf2f8;
+    color: #475569;
+}
+
+body.light-theme .reports-table td {
+    color: #334155;
+    border-bottom-color: #e2e8f0;
+}
+
+body.light-theme .reports-table tbody tr:hover {
+    background: #f1f6fd;
+}
+
+body.light-theme .reports-secondary-button {
+    background: #f1f5f9;
+    color: #334155;
+    border-color: #cbd5e1;
+}
+
+body.light-theme .reports-secondary-button:hover {
+    background: #e2e8f0;
+}
+
+body.light-theme .reports-empty,
+body.light-theme .reports-loading,
+body.light-theme .reports-no-data {
+    color: #64748b !important;
+}
+
+body.light-theme .risk-rank {
+    color: #2563eb;
+}
+
+body.light-theme .risk-points {
+    color: #dc3545 !important;
+}
+
+body.light-theme .filter-label,
+body.light-theme .panel-tag {
+    background: #e8f1ff;
+    color: #2563eb;
+    border-color: #c9dcff;
+}

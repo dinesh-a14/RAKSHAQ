@@ -700,3 +700,204 @@
     }
 
 }
+
+/* =========================================
+   ACTIVITY MONITORING - LIGHT THEME
+========================================= */
+
+body.light-theme .activity-main {
+    color: #172338;
+}
+
+body.light-theme .activity-stat-card,
+body.light-theme .activity-panel {
+    background: #ffffff;
+    border-color: #dce4ef;
+    color: #172338;
+}
+
+body.light-theme .activity-stat-card:hover {
+    border-color: #9bb9e5;
+}
+
+body.light-theme .activity-stat-card h2,
+body.light-theme .panel-heading h3,
+body.light-theme .activity-header h1,
+body.light-theme .activity-modal-header h2 {
+    color: #172338;
+}
+
+body.light-theme .stat-top,
+body.light-theme .activity-stat-card p,
+body.light-theme .page-subtitle,
+body.light-theme .panel-heading p,
+body.light-theme .connection-indicator,
+body.light-theme .legend-item,
+body.light-theme .activity-table-footer {
+    color: #64748b;
+}
+
+body.light-theme .filter-field label {
+    color: #475569;
+}
+
+body.light-theme .filter-field input,
+body.light-theme .filter-field select {
+    background: #f8fafc;
+    color: #172338;
+    border-color: #cbd5e1;
+}
+
+body.light-theme .filter-field input::placeholder {
+    color: #94a3b8;
+}
+
+body.light-theme .filter-field input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: none;
+}
+
+body.light-theme .clear-filter-button {
+    color: #475569;
+    border-color: #cbd5e1;
+}
+
+body.light-theme .clear-filter-button:hover {
+    color: #172338;
+    background: #eaf0f8;
+}
+
+body.light-theme .activity-table thead {
+    background: #edf2f8;
+}
+
+body.light-theme .activity-table th {
+    color: #475569;
+}
+
+body.light-theme .activity-table td {
+    color: #334155;
+    border-top-color: #e2e8f0;
+}
+
+body.light-theme .activity-table tbody tr:hover {
+    background: #f1f6fd;
+}
+
+body.light-theme .activity-username {
+    color: #172338 !important;
+}
+
+body.light-theme .activity-ip {
+    color: #475569 !important;
+}
+
+body.light-theme .activity-table-footer {
+    border-top-color: #e2e8f0;
+}
+
+body.light-theme .activity-modal {
+    background: #ffffff;
+    border-color: #dce4ef;
+}
+
+body.light-theme .activity-modal-header,
+body.light-theme .activity-modal-footer {
+    border-color: #e2e8f0;
+}
+
+body.light-theme .modal-close-button:hover {
+    color: #172338;
+}
+
+body.light-theme .detail-row {
+    border-bottom-color: #e2e8f0;
+}
+
+body.light-theme .detail-label {
+    color: #64748b;
+}
+
+body.light-theme .detail-value {
+    color: #172338;
+}
+
+body.light-theme .activity-modal-overlay {
+    background: rgba(15, 23, 42, .45);
+}
+
+body.light-theme .activity-footer {
+    color: #64748b;
+}
+
+body.light-theme .activity-type-badge {
+    background: #e8f1ff;
+    color: #2563eb;
+}
+
+body.light-theme .classification-badge.normal {
+    background: #e4f8ef;
+    color: #13845c;
+}
+
+body.light-theme .classification-badge.suspicious {
+    background: #feecef;
+    color: #dc3545;
+}
+
+body.light-theme .activity-record-count,
+body.light-theme .panel-label {
+    background: #e8f1ff;
+    color: #2563eb;
+    border-color: #c9dcff;
+}
+
+body.light-theme .refresh-button {
+    background: #e8f1ff;
+    color: #2563eb;
+    border-color: #c9dcff;
+}
+
+body.light-theme .refresh-button:hover {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+body.light-theme .activity-loading,
+body.light-theme .activity-empty {
+    color: #64748b !important;
+}
+
+body.light-theme .view-activity-button {
+    background: #e8f1ff;
+    color: #2563eb;
+    border-color: #c9dcff;
+}
+
+body.light-theme .view-activity-button:hover {
+    background: #2563eb;
+    color: #ffffff;
+}
+/* THEME TOGGLE */
+.theme-control {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 15px;
+}
+
+.theme-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--panel);
+    color: var(--text);
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.theme-toggle:hover {
+    opacity: 0.85;
+}

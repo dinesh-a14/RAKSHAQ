@@ -894,3 +894,100 @@ function escapeHTML(value) {
     );
 
 }
+
+// =========================================
+// CHART THEME SUPPORT
+// =========================================
+
+function updateActivityChartTheme() {
+
+    const isLight = document.body.classList.contains("light-theme");
+
+    const textColor = isLight ? "#475569" : "#a7b5ca";
+    const tickColor = isLight ? "#64748b" : "#8496b2";
+    const gridColor = isLight
+        ? "rgba(100,116,139,.15)"
+        : "rgba(132,150,178,.08)";
+
+    if (activityTrendChart) {
+
+        activityTrendChart.options.plugins.legend.labels.color = textColor;
+
+        activityTrendChart.options.scales.x.ticks.color = tickColor;
+        activityTrendChart.options.scales.y.ticks.color = tickColor;
+
+        activityTrendChart.options.scales.x.grid.color = gridColor;
+        activityTrendChart.options.scales.y.grid.color = gridColor;
+
+        activityTrendChart.update();
+    }
+
+    if (activityTypeChart) {
+        activityTypeChart.data.datasets[0].borderColor =
+            isLight ? "#ffffff" : "#111e31";
+
+        activityTypeChart.update();
+    }
+}
+
+// Detect theme changes from the shared dashboard
+const activityThemeObserver = new MutationObserver(() => {
+    updateActivityChartTheme();
+});
+
+activityThemeObserver.observe(document.body, {
+    attributes: true,
+    attributeFilter: ["class"]
+});
+
+document.addEventListener("DOMContentLoaded", () => {
+    updateActivityChartTheme();
+});
+// =====================================
+// DARK / LIGHT THEME
+// =====================================
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const themeToggle = document.getElementById("themeToggle");
+
+    function applySavedTheme() {
+        const savedTheme = localStorage.getItem("rakshaq-theme");
+
+        document.body.classList.toggle(
+            "light-theme",
+            savedTheme === "light"
+        );
+
+        updateThemeButton();
+    }
+
+    function updateThemeButton() {
+        if (!themeToggle) return;
+
+        const isLight = document.body.classList.contains("light-theme");
+
+        themeToggle.innerHTML = isLight
+            ? '<i class="fas fa-moon"></i><span>Dark Mode</span>'
+            : '<i class="fas fa-sun"></i><span>Light Mode</span>';
+    }
+
+    applySavedTheme();
+
+    if (themeToggle) {
+        themeToggle.addEventListener("click", () => {
+
+            document.body.classList.toggle("light-theme");
+
+            const isLight =
+                document.body.classList.contains("light-theme");
+
+            localStorage.setItem(
+                "rakshaq-theme",
+                isLight ? "light" : "dark"
+            );
+
+            updateThemeButton();
+        });
+    }
+});

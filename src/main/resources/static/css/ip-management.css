@@ -1198,3 +1198,42 @@ body.light-theme .ip-status-badge.unknown {
         width: 100%;
     }
 }
+
+/* =========================================
+   RAKSHAQ - IP MANAGEMENT LAYOUT FIX
+   Explicit sidebar and content alignment
+========================================= */
+
+/* Desktop */
+.dashboard-container {
+    width: 100%;
+    min-height: 100vh;
+}
+
+main.main-content.ip-main {
+    display: block;
+    width: calc(100% - 280px);
+    min-width: 0;
+    min-height: 100vh;
+    margin-left: 280px;
+    padding: 28px 32px;
+    box-sizing: border-box;
+}
+
+/* Tablet */
+@media (max-width: 850px) {
+    main.main-content.ip-main {
+        width: calc(100% - 220px);
+        margin-left: 220px;
+        padding: 22px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    main.main-content.ip-main {
+        width: 100%;
+        margin-left: 0;
+        padding: 18px;
+    }
+}

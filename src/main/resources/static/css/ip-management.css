@@ -23,10 +23,12 @@
     --ip-red: var(--red);
     --ip-orange: var(--orange);
 
-    /* Let dashboard.css control the sidebar layout */
-    width: 100%;
+    /*
+       Keep sidebar spacing and content width controlled by
+       .main-content in dashboard.css.
+       Do not set width or margin-left here.
+    */
     min-width: 0;
-    margin-left: 0;
     box-sizing: border-box;
 
     color: var(--text);
@@ -1143,14 +1145,6 @@ body.light-theme .ip-status-badge.unknown {
 
     .ip-analytics-grid {
         grid-template-columns: 1fr;
-    }
-}
-
-@media (max-width: 850px) {
-    .ip-main {
-        width: 100%;
-        margin-left: 0;
-        min-width: 0;
     }
 }
 

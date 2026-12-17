@@ -8,6 +8,7 @@
    MAIN CONTENT AND THEME VARIABLES
 ===================================================== */
 
+
 .ip-main {
     --ip-bg: var(--bg);
     --ip-sidebar: var(--sidebar);
@@ -22,12 +23,11 @@
     --ip-red: var(--red);
     --ip-orange: var(--orange);
 
-    /* Keep the page content clear of the 280px dashboard sidebar */
-    width: calc(100% - 280px);
-    margin-left: 280px;
+    /* Let dashboard.css control the sidebar layout */
+    width: 100%;
     min-width: 0;
+    margin-left: 0;
     box-sizing: border-box;
-    overflow-x: hidden;
 
     color: var(--text);
     font-family: inherit;
@@ -44,6 +44,7 @@
             transparent 35%
         );
 }
+
 
 /* =====================================================
    TOPBAR
